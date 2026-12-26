@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FULLY BOOKED · Книжный клуб</title><style>/* cyrillic */
+<!doctype html><html lang="ru" id="top"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FULLY BOOKED · Книжный клуб</title><style>/* cyrillic */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -163,6 +163,19 @@ html:has(.notice[open]){overflow:hidden}
 .invite a:hover{background:#fff}
 .invite a:focus-visible{outline-color:#fff}
 @media(max-width:450px){.invite{padding:26px 16px}.invite a{font-size:14px;gap:10px;padding:14px}.invite p{font-size:14px}.invite .bird{width:48px}}
+.controls{z-index:2}
+.controls .play{font:17px Inter;border-left:1px solid #942f2144}
+main figure{overflow:hidden}
+main figure img.cover{opacity:0;transition:opacity .6s ease}
+main figure img.cover:not(:first-child){position:absolute;inset:0}
+main figure img.cover.current{opacity:1}
+.slide,.review{opacity:0;transition:opacity .6s ease,visibility 0s .6s;pointer-events:none}
+.slide.active,.review.active{opacity:1;transition-delay:0s;pointer-events:auto}
+footer .up{color:#942f21;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer .credit{align-items:center}
+@media(max-width:600px){footer .up{order:-1;width:100%;border-bottom:1px solid #25221f44;padding-bottom:10px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.slide,.review,main figure img.cover{transition:none}}
 
 #toggle,.quick{display:none}
 @media(max-width:1200px){
@@ -210,7 +223,7 @@ header nav a.quick:after{content:"↗"}
 <details><summary>А если я не успеваю дочитать?</summary><p>Спросите Сергея до встречи, как лучше поступить. За столом вполне могут обсудить финал.</p></details>
 <details><summary>Можно подарить встречу?</summary><p>Да, у клуба есть подарочные сертификаты. <a href="https://t.me/sirotenkos?text=Здравствуйте!%20Хочу%20подарить%20встречу%20FULLY%20BOOKED.">Спросить о сертификате</a></p></details></div></section>
 <section class="red"><h3>Не ваша книга?<br>Может, следующая.</h3><div><p>В канале рассказываем, что читаем и когда встречаемся.</p><a href="https://t.me/fullybookedclub">Подписаться на FULLY BOOKED ↗</a></div></section>
-<footer id="join"><span class="bird"></span><div><small>Контакты</small>Сергей Сиротенко<br><a href="https://t.me/sirotenkos">@sirotenkos</a> · <a href="https://t.me/fullybookedclub">Канал клуба</a></div><div><small>Клуб Kelia · Москва</small><a href="https://yandex.ru/maps/?text=Москва%20Воздвиженка%207%2F6%20стр.%201">Воздвиженка, 7/6, стр. 1 ↗</a><br>Третья среда · 19:00–22:00</div><a class="btn" href="https://t.me/sirotenkos">Записаться в Telegram</a><div class="credit"><span>© FULLY BOOKED</span><a href="#dataInfo" id="privacy">Данные и конфиденциальность</a><span>Дизайн и разработка — <a href="https://restowebsite.ru/" target="_blank" rel="noopener">RestoWebSite ↗</a></span></div></footer>
+<footer id="join"><span class="bird"></span><div><small>Контакты</small>Сергей Сиротенко<br><a href="https://t.me/sirotenkos">@sirotenkos</a> · <a href="https://t.me/fullybookedclub">Канал клуба</a></div><div><small>Клуб Kelia · Москва</small><a href="https://yandex.ru/maps/?text=Москва%20Воздвиженка%207%2F6%20стр.%201">Воздвиженка, 7/6, стр. 1 ↗</a><br>Третья среда · 19:00–22:00</div><a class="btn" href="https://t.me/sirotenkos">Записаться в Telegram</a><div class="credit"><a class="up" href="#top">Наверх ↑</a><span>© FULLY BOOKED</span><a href="#dataInfo" id="privacy">Данные и конфиденциальность</a><span>Дизайн и разработка — <a href="https://restowebsite.ru/" target="_blank" rel="noopener">RestoWebSite ↗</a></span></div></footer>
 <dialog class="notice" aria-labelledby="invite-title"><div class="invite">
 <button type="button" aria-label="Закрыть" autofocus>×</button><span class="bird"></span><h2 id="invite-title">Что читаем<br><i>дальше?</i></h2><p>В канале клуба рассказываем о новых книгах, гостях и ближайших встречах.</p><a href="https://t.me/fullybookedclub" target="_blank" rel="noopener">Подписаться в Telegram <span>↗</span></a></div></dialog>
 <dialog id="dataInfo"><h3>Данные в демоверсии</h3><p>Этот файл не использует cookie и системы аналитики. В памяти вкладки остаётся отметка о показе приглашения в Telegram.</p><p>Запись проходит в Telegram. Текст сообщения можно изменить перед отправкой. Карта и Telegram открываются по внешним ссылкам.</p><button>Закрыть</button></dialog>
@@ -239,27 +252,22 @@ document.querySelector('header > a:last-child').href='#join'
 document.querySelectorAll('section,#dates,.line').forEach(el=>el.remove())
 main.outerHTML='<div id="detail"><a href="?home#dates">← Вся афиша</a><h2>'+e.title+' <i>'+e.author+'</i></h2><div class="grid"><figure><img src="'+photos[e.photo]+'" alt="Из архива клуба"></figure><article>'+info(e)+'<h3 style="margin-top:20px">'+e.questions[0]+'</h3><p>'+e.desc+'</p>'+place(e)+'<div class="actions">'+(e.active?book(e):'Запись закрыта')+'</div></article></div><section><h3>Как подготовиться</h3><div>'+e.questions[1]+'<p>После вступления разделимся на группы по шесть человек. Обсудим, что запомнилось и в чём наши мнения разошлись.</p><p>Kelia, Москва, Воздвиженка, 7/6, стр. 1.'+(e.format.includes('онлайн')?' Условия подключения онлайн уточните у Сергея.':'')+'</p></div></section></div>'
 }else if(upcoming.length){
-let pos=0,x,y
+const next=document.querySelector('#next')
 for(const e of upcoming){
 const slide=document.createElement('div')
 slide.className='slide'
 slide.innerHTML=info(e)+'<h2>'+e.q+'</h2><p>'+e.title+' · '+e.author+'</p><p>'+e.desc+' Обсуждаем в группах по шесть человек.</p>'+place(e)+'<div class="actions">'+book(e)+'<a href="'+e.href+'">Подробнее ↗</a></div>'
 next.append(slide)
 }
-function show(n){
-pos=(n+upcoming.length)%upcoming.length
-let e=upcoming[pos]
-fig.querySelector('img').src=''+photos[e.photo]+''
-fig.querySelector('img').alt='Из архива FULLY BOOKED'
-counter.textContent='0'+(pos+1)+' / 0'+upcoming.length
-Array.from(next.children).forEach((el,i)=>el.classList.toggle('active',i===pos))
-}
-if(upcoming.length===1)fig.querySelector('.controls').style.display='none'
-fig.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(pos+(i?1:-1)))
-main.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key))show(pos+(e.key==='ArrowRight'?1:-1))}
-fig.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
-fig.ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>Math.max(45,Math.abs(y-e.changedTouches[0].clientY)))show(pos+Math.sign(dx))}
-show(0)
+const pictures=upcoming.map((e,i)=>{
+ const img=i?new Image():fig.querySelector('img')
+ img.className='cover'
+ img.alt='Из архива FULLY BOOKED'
+ img.src=''+photos[e.photo]+''
+ if(i)fig.insertBefore(img,fig.querySelector('.controls'))
+ return img
+})
+carousel(main,[...next.children],pictures,8000)
 list.insertAdjacentHTML('beforebegin','<div class="mobile-program"><h2>Афиша <i>2027</i></h2><p class="schedule">Третья среда месяца · 19:00–22:00 мск<br>Очное участие — 12 500 ₽</p>'+upcoming.map(e=>{
 const [day,month]=e.date.split(' ')
 return '<article class="entry"><time datetime="2027-'+e.d+'">'+day+'<span>'+month+'</span></time><div class="work"><h3>'+e.title+'</h3><div class="author">'+e.author+'</div><div class="format">'+e.type+' · '+e.format+'</div></div><div class="links"><a href="'+e.href+'">Подробнее</a><a href="'+e.url+'">Записаться ↗</a></div></article>'
@@ -267,20 +275,59 @@ return '<article class="entry"><time datetime="2027-'+e.d+'">'+day+'<span>'+mont
 for(const e of upcoming)list.innerHTML+='<div class="event"><time>'+e.date+'</time><div><small>'+e.type+' · '+e.format+'</small><h3>'+e.title+'</h3>'+e.author+'<p>'+e.desc+'</p><p><a href="'+e.href+'">Подробнее о встрече ↗</a></p></div><div><small>'+price+'</small><p><a href="'+e.url+'">Записаться на '+e.date+' ↗</a></p></div></div>'
 }else{main.remove();document.querySelector('#dates').innerHTML='<a href="https://t.me/fullybookedclub">Смотреть новые анонсы клуба ↗</a>'}
 const voices=document.querySelector('#voices')
-if(voices){
-const cards=voices.querySelectorAll('.review')
-let current=0
-function turn(step){
-current=(current+step+cards.length)%cards.length
-cards.forEach((card,i)=>card.classList.toggle('active',i===current))
-voices.querySelector('.controls span').textContent='0'+(current+1)+' / 03'
-}
-voices.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>turn(i?1:-1))
-voices.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))turn(e.key==='ArrowRight'?1:-1)}
-const deck=voices.querySelector('.deck')
-let start
-deck.ontouchstart=e=>start=e.touches[0]
-deck.ontouchend=e=>{if(!start)return;const end=e.changedTouches[0],dx=start.clientX-end.clientX;if(Math.abs(dx)>Math.max(45,Math.abs(start.clientY-end.clientY)))turn(Math.sign(dx));start=null}
+if(voices)carousel(voices,[...voices.querySelectorAll('.review')],[],10000)
+function carousel(root,cards,images,delay){
+ const controls=root.querySelector('.controls')
+ const [prev,nextButton]=controls.querySelectorAll('button')
+ const play=document.createElement('button')
+ play.className='play'
+ controls.append(play)
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let index=0,timer,visible=false,paused=motion.matches,hover=false,start
+ function render(){
+  cards.forEach((card,i)=>{
+   card.classList.toggle('active',i===index)
+   card.inert=i!==index
+   card.setAttribute('aria-hidden',String(i!==index))
+  })
+  images.forEach((img,i)=>{img.classList.toggle('current',i===index);img.setAttribute('aria-hidden',String(i!==index))})
+  controls.querySelector('span').textContent=String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')
+ }
+ function schedule(){
+  clearTimeout(timer)
+  play.textContent=paused?'▷':'Ⅱ'
+  play.setAttribute('aria-label',paused?'Включить автопрокрутку':'Приостановить автопрокрутку')
+  cards[0].parentNode.setAttribute('aria-live',paused?'polite':'off')
+  if(!paused&&visible&&!hover&&!document.hidden)timer=setTimeout(()=>move(1,false),delay)
+ }
+ function move(step,manual=true){
+  if(manual)paused=true
+  index=(index+step+cards.length)%cards.length
+  render()
+  schedule()
+ }
+ render()
+ if(cards.length<2){controls.style.display='none';return}
+ prev.onclick=()=>move(-1)
+ nextButton.onclick=()=>move(1)
+ play.onclick=()=>{paused=!paused;hover=false;schedule()}
+ root.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
+ root.addEventListener('focusin',e=>{if(e.target.matches('a')){paused=true;schedule()}})
+ controls.onpointermove=e=>{if(e.pointerType==='mouse'&&!hover){hover=true;schedule()}}
+ controls.onpointerleave=()=>{hover=false;schedule()}
+ root.ontouchstart=e=>{start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null;if(start)clearTimeout(timer)}
+ root.ontouchcancel=()=>{start=null;schedule()}
+ root.ontouchend=e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY
+  start=null
+  if(Math.abs(dx)>Math.max(40,Math.abs(dy)))move(Math.sign(dx))
+  else schedule()
+ }
+ document.addEventListener('visibilitychange',schedule)
+ motion.addEventListener('change',()=>{paused=motion.matches;schedule()})
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.15;schedule()},{threshold:[0,.15]}).observe(root)
+ schedule()
 }
 const links=[...document.querySelectorAll('header nav a[href^="#"]')]
 window.addEventListener('scroll',()=>{for(const a of links){const rect=document.querySelector(a.hash)?.getBoundingClientRect();if(rect&&rect.top<=105&&rect.bottom>105)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}})
