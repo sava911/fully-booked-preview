@@ -299,6 +299,7 @@ if(location.search.includes('cookies=demo'))bar.hidden=false
 bar.querySelectorAll('button').forEach(b=>b.onclick=()=>bar.hidden=true)
 const notice=document.querySelector('.notice')
 const seenKey='fb-invite-shown-v2'
+const subscribeSection=document.querySelector('section.red')
 let seen=false, previousY=scrollY
 try{seen=sessionStorage.getItem(seenKey)==='1'}catch{}
 function rememberInvite(){
@@ -308,9 +309,13 @@ function rememberInvite(){
 function offerChannel(){
  const down=scrollY>previousY
  previousY=scrollY
- if(!bar.hidden||infoBox.open||menu.classList.contains("open")||!down||seen||scrollY<100||document.documentElement.scrollHeight-scrollY-innerHeight>60)return
- rememberInvite()
+ if(!bar.hidden||infoBox.open||menu.classList.contains("open")||!down||seen||scrollY<100||typeof notice.showModal!=='function')return
+ const remaining=document.documentElement.scrollHeight-scrollY-innerHeight
+ const mobile=matchMedia('(max-width: 780px)').matches
+ const reached=mobile && subscribeSection && subscribeSection.getBoundingClientRect().top<=innerHeight-40
+ if(!reached && remaining>60)return
  notice.showModal()
+ rememberInvite()
 }
 notice.addEventListener('click',e=>{if(e.target===notice)notice.close()})
 notice.querySelector('button').onclick=()=>notice.close()
