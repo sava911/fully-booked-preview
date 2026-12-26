@@ -165,6 +165,7 @@ html:has(.notice[open]){overflow:hidden}
 @media(max-width:450px){.invite{padding:26px 16px}.invite a{font-size:14px;gap:10px;padding:14px}.invite p{font-size:14px}.invite .bird{width:48px}}
 .controls{z-index:2}
 .controls .play{font:17px Inter;border-left:1px solid #942f2144}
+@media(max-width:780px){.controls .play{display:none}.controls .play:focus-visible{display:block}}
 main figure{overflow:hidden}
 main figure img.cover{opacity:0;transition:opacity .6s ease}
 main figure img.cover:not(:first-child){position:absolute;inset:0}
@@ -301,7 +302,7 @@ function carousel(root,cards,images,delay){
   if(!paused&&visible&&!hover&&!document.hidden)timer=setTimeout(()=>move(1,false),delay)
  }
  function move(step,manual=true){
-  if(manual)paused=true
+  if(manual&&!matchMedia("(max-width:780px)").matches)paused=true
   index=(index+step+cards.length)%cards.length
   render()
   schedule()
